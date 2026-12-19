@@ -25,7 +25,7 @@ export default function Nav() {
 
   return (
     <>
-      <nav className="hidden items-center gap-8 md:flex">
+      <nav className="hidden items-center gap-6 lg:flex">
         {NAV_LINKS.map((link) => (
           <Link
             key={link.href}
@@ -45,7 +45,7 @@ export default function Nav() {
 
       <button
         onClick={() => setOpen(!open)}
-        className="relative flex h-9 w-9 items-center justify-center rounded-md text-gray-700 md:hidden"
+        className="relative flex h-9 w-9 items-center justify-center rounded-md text-gray-700 lg:hidden"
         aria-label="Toggle menu"
       >
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
@@ -89,7 +89,7 @@ export default function Nav() {
             animate="open"
             exit="closed"
             variants={menuVariants}
-            className="fixed inset-x-0 top-[4.5rem] z-40 flex justify-center px-4 md:hidden"
+            className="fixed inset-x-0 top-[4.5rem] z-40 flex justify-center px-4 lg:hidden"
           >
             <div className="w-full max-w-xs rounded-2xl border border-gray-200/70 bg-white/90 p-6 shadow-xl backdrop-blur-2xl">
               <div className="flex flex-col items-center gap-5">

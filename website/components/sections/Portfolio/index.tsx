@@ -7,7 +7,7 @@ export default async function Portfolio() {
   const projects = await getPortfolios().catch(() => []);
 
   return (
-    <section id="portfolio" className="bg-white">
+    <section id="portfolio" className="bg-gray-50">
       <div className="container-max section-padding">
         <Reveal direction="left" className="mx-auto max-w-2xl text-center">
           <p className="mb-3 text-sm font-medium uppercase tracking-wider text-gray-500">
@@ -17,7 +17,7 @@ export default async function Portfolio() {
             Real systems, built and shipped
           </h2>
           <p className="mt-4 text-gray-600">
-            A selection of production platforms we've designed, built, and
+            A selection of production platforms we&apos;ve designed, built, and
             deployed.
           </p>
         </Reveal>

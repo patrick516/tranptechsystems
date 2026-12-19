@@ -10,6 +10,13 @@ const SERVICE_OPTIONS = [
     value: "Custom Web & Software Solutions",
     label: "Custom Web & Software Solutions",
   },
+  { value: "IT Consulting & Digital Strategy", label: "IT Consulting & Digital Strategy" },
+  {
+    value: "Ethical Hacking & Cybersecurity",
+    label: "Ethical Hacking & Cybersecurity",
+  },
+  { value: "IT Training & Certification Prep", label: "IT Training & Certification Prep" },
+  { value: "Mobile & Cross-Platform Apps", label: "Mobile & Cross-Platform Apps" },
   {
     value: "API Development & Integration",
     label: "API Development & Integration",
@@ -19,9 +26,10 @@ const SERVICE_OPTIONS = [
     label: "Database Design & Management",
   },
   {
-    value: "Cloud Ready & Scalable Systems",
-    label: "Cloud Ready & Scalable Systems",
+    value: "Cloud & DevOps Automation",
+    label: "Cloud & DevOps Automation",
   },
+  { value: "Support, Hosting & Maintenance", label: "Support, Hosting & Maintenance" },
   { value: "Other", label: "Other" },
 ];
 
@@ -71,7 +79,7 @@ export default function ContactForm() {
       <div className="rounded-xl border border-brand-100 bg-brand-50 p-8 text-center">
         <h3 className="text-lg font-semibold text-brand-800">Message sent!</h3>
         <p className="mt-2 text-sm text-brand-700">
-          Thanks for reaching out — we'll get back to you shortly.
+          Thanks for reaching out — we&apos;ll get back to you shortly.
         </p>
         <button
           onClick={() => setStatus("idle")}

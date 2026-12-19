@@ -7,30 +7,36 @@ export default function Services() {
   return (
     <section id="services" className="bg-gray-50">
       <div className="container-max section-padding">
-        <Reveal direction="left" className="mx-auto max-w-2xl text-center">
-          <p className="mb-3 text-sm font-medium uppercase tracking-wider text-gray-500">
-            What We Do
-          </p>
-          <h2 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
-            Custom digital solutions that drive growth
-          </h2>
-          <p className="mt-4 text-gray-600">
-            From concept to deployment, we build systems designed around how
-            your business actually works.
-          </p>
-        </Reveal>
-        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2">
-          {services.map((service, i) => (
-            <Reveal
-              key={service.title}
-              direction="up"
-              delay={i * 0.08}
-              className={
-                services.length % 2 === 1 && i === services.length - 1
-                  ? "sm:col-span-2 sm:mx-auto sm:w-1/2"
-                  : undefined
-              }
+        <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-[1fr_auto]">
+          <Reveal direction="left" className="max-w-2xl">
+            <p className="eyebrow">What We Do</p>
+            <h2 className="section-title">
+              Nine service lines.{" "}
+              <span className="text-gradient-brand">One accountable team.</span>
+            </h2>
+            <p className="mt-4 text-gray-600">
+              From the first line of code to the security audit after launch —
+              development, consultancy, training and defence under one roof, so
+              you never have to coordinate five vendors again.
+            </p>
+          </Reveal>
+
+          <Reveal direction="right" delay={0.1}>
+            <a
+              href="#contact"
+              className="group inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-5 py-3 text-sm font-semibold text-gray-700 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-300 hover:text-brand-700 hover:shadow-lg"
             >
+              Request a service breakdown
+              <span className="transition-transform duration-300 group-hover:translate-x-1">
+                →
+              </span>
+            </a>
+          </Reveal>
+        </div>
+
+        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {services.map((service, i) => (
+            <Reveal key={service.title} direction="up" delay={(i % 3) * 0.08}>
               <ServiceCard service={service} />
             </Reveal>
           ))}

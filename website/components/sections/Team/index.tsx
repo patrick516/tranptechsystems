@@ -5,7 +5,7 @@ import Reveal from "@/components/shared/Reveal";
 
 export default function Team() {
   return (
-    <section className="bg-gray-50">
+    <section className="bg-white">
       <div className="container-max section-padding">
         <Reveal direction="left" className="mx-auto max-w-2xl text-center">
           <p className="mb-3 text-sm font-medium uppercase tracking-wider text-gray-500">

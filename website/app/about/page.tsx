@@ -1,6 +1,9 @@
 // app/about/page.tsx
 import type { Metadata } from "next";
 import Team from "@/components/sections/Team";
+import Credentials from "@/components/sections/Credentials";
+import Stats from "@/components/sections/Stats";
+import Services from "@/components/sections/Services";
 import Reveal from "@/components/shared/Reveal";
 import { SITE_NAME } from "@/lib/constants";
 
@@ -23,12 +26,31 @@ export default function AboutPage() {
             </h1>
             <p className="mt-4 text-gray-600">
               TranpTech Systems was founded on a simple belief: businesses of
-              every size deserve software that's built around how they actually
-              work, not the other way around. We combine full-stack development
-              with practical infrastructure and networking expertise to deliver
-              complete, reliable systems — from concept to deployment and
-              everything that keeps it running afterward.
+              every size deserve software that&apos;s built around how they
+              actually work, not the other way around. We combine full-stack
+              development with practical infrastructure and networking
+              expertise — plus formal training in cybersecurity and cloud — to
+              deliver complete, reliable systems from concept to deployment and
+              everything that keeps them running afterward.
             </p>
+
+            <ul className="mx-auto mt-6 flex max-w-xl flex-wrap justify-center gap-2">
+              {[
+                "Software Development",
+                "IT Consulting",
+                "Ethical Hacking",
+                "IT Training",
+                "Cloud & DevOps",
+                "Ongoing Support",
+              ].map((item) => (
+                <li
+                  key={item}
+                  className="rounded-full bg-gray-100 px-3 py-1.5 text-xs font-medium text-gray-600 ring-1 ring-gray-200 transition hover:bg-brand-50 hover:text-brand-700 hover:ring-brand-200"
+                >
+                  {item}
+                </li>
+              ))}
+            </ul>
 
             <a
               href="/documents/TranpTech-Systems-Company-Profile.docx"
@@ -55,6 +77,9 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <Stats />
+      <Credentials />
+      <Services />
       <Team />
     </main>
   );

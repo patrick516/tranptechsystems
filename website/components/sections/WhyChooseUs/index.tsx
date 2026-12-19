@@ -7,22 +7,21 @@ export default function WhyChooseUs() {
   return (
     <section className="bg-white">
       <div className="container-max section-padding">
-        <Reveal direction="right" className="mx-auto max-w-2xl text-center">
-          <p className="mb-3 text-sm font-medium uppercase tracking-wider text-gray-500">
-            Why TranpTech
-          </p>
-          <h2 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
-            Built different, built for you
+        <Reveal direction="up" className="mx-auto max-w-2xl text-center">
+          <p className="eyebrow">Why TranpTech</p>
+          <h2 className="section-title">
+            Built different.{" "}
+            <span className="text-gradient-brand">Built for you.</span>
           </h2>
+          <p className="mt-4 text-gray-600">
+            Six commitments we hold ourselves to on every single engagement —
+            whether it&apos;s a one-page site or a nationwide platform.
+          </p>
         </Reveal>
 
-        <div className="mt-12 grid grid-cols-1 gap-10 sm:grid-cols-3">
+        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {features.map((feature, i) => (
-            <Reveal
-              key={feature.title}
-              direction={i % 2 === 0 ? "left" : "right"}
-              delay={i * 0.1}
-            >
+            <Reveal key={feature.title} direction="up" delay={(i % 3) * 0.08}>
               <FeatureCard feature={feature} />
             </Reveal>
           ))}

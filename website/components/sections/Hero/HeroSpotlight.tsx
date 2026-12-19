@@ -13,7 +13,13 @@ type SpotlightItem = {
 };
 
 const items: SpotlightItem[] = [
-  ...services.map((s) => ({ label: s.title })),
+  ...services
+    .filter((s) => s.featured)
+    .map((s) => ({ label: s.title })),
+  ...services
+    .filter((s) => !s.featured)
+    .slice(0, 3)
+    .map((s) => ({ label: s.title })),
   { label: CONTACT_NUMBER, isContact: true },
 ];
 

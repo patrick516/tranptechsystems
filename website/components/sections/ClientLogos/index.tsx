@@ -11,7 +11,7 @@ export default function ClientLogos() {
       <div className="container-max">
         <Reveal direction="fade">
           <p className="mb-8 text-center text-xs font-medium uppercase tracking-wider text-gray-400">
-            Trusted by businesses we've built for
+            Trusted by businesses we&apos;ve built for
           </p>
         </Reveal>
 
