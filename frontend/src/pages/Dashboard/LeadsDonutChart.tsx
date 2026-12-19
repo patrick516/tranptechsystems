@@ -38,14 +38,17 @@ export default function LeadsDonutChart({ data }: LeadsDonutChartProps) {
 
   return (
     <div className="rounded-lg border border-gray-200 bg-white p-5 shadow-sm">
-      <h2 className="mb-4 text-sm font-semibold text-gray-900">
-        Leads by Status
-      </h2>
+      <div className="mb-4">
+        <h2 className="text-sm font-semibold text-gray-900">Leads by Status</h2>
+        <p className="mt-0.5 text-xs text-gray-400">
+          Full pipeline split across all time
+        </p>
+      </div>
 
       {total === 0 ? (
         <p className="py-10 text-center text-sm text-gray-500">No leads yet.</p>
       ) : (
-        <ResponsiveContainer width="100%" height={260}>
+        <ResponsiveContainer width="100%" height={280}>
           <PieChart>
             <Pie
               data={chartData}
