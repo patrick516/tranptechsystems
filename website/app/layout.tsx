@@ -5,15 +5,15 @@ import "./globals.css";
 import Header from "@/components/shared/Header";
 import Footer from "@/components/shared/Footer";
 import AnalyticsTracker from "@/components/shared/AnalyticsTracker";
-import { SITE_NAME, SITE_URL, SITE_DESCRIPTION } from "@/lib/constants";
+import JsonLd from "@/components/seo/JsonLd";
+import { SITE_DESCRIPTION, SITE_KEYWORDS, SITE_NAME, SITE_URL } from "@/lib/constants";
+import { openGraphBase, organizationJsonLd, twitterBase, websiteJsonLd } from "@/lib/seo";
 
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
   display: "swap",
 });
-
-export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -22,41 +22,31 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
-  keywords: [
-    "custom software development",
-    "web development Malawi",
-    "IT consulting Malawi",
-    "ethical hacking Malawi",
-    "cybersecurity services",
-    "penetration testing",
-    "IT training and certification",
-    "AWS training",
-    "ISC2 CC",
-    "API development and integration",
-    "database design",
-    "cloud solutions",
-    "DevOps automation",
-    "tranpTech Systems",
-  ],
+  keywords: SITE_KEYWORDS,
+  applicationName: SITE_NAME,
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  formatDetection: { telephone: true, email: true, address: true },
   openGraph: {
-    type: "website",
-    url: SITE_URL,
-    siteName: SITE_NAME,
+    ...openGraphBase(),
     title: `${SITE_NAME} | Software, IT Consulting, Cybersecurity & Training`,
     description: SITE_DESCRIPTION,
-    images: [
-      { url: "/images/og-image.jpg", width: 1200, height: 630, alt: SITE_NAME },
-    ],
   },
   twitter: {
-    card: "summary_large_image",
+    ...twitterBase(),
     title: `${SITE_NAME} | Custom Software & Web Solutions`,
     description: SITE_DESCRIPTION,
-    images: ["/images/og-image.jpg"],
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
   icons: {
     icon: [
@@ -65,16 +55,7 @@ export const metadata: Metadata = {
     ],
     apple: "/apple-touch-icon.png",
   },
-};
-
-const organizationJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: SITE_NAME,
-  url: SITE_URL,
-  logo: `${SITE_URL}/images/logo.png`,
-  description: SITE_DESCRIPTION,
-  sameAs: [],
+  manifest: "/manifest.webmanifest",
 };
 
 export default function RootLayout({
@@ -85,12 +66,8 @@ export default function RootLayout({
   return (
     <html lang="en" className={inter.variable}>
       <body className="font-sans antialiased">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(organizationJsonLd),
-          }}
-        />
+        <JsonLd data={organizationJsonLd()} />
+        <JsonLd data={websiteJsonLd()} />
         <Header />
         <AnalyticsTracker />
         {children}

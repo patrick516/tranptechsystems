@@ -5,13 +5,47 @@ import Credentials from "@/components/sections/Credentials";
 import Stats from "@/components/sections/Stats";
 import Services from "@/components/sections/Services";
 import Reveal from "@/components/shared/Reveal";
-import { SITE_NAME } from "@/lib/constants";
+import JsonLd from "@/components/seo/JsonLd";
+import { SITE_NAME, SITE_URL } from "@/lib/constants";
+import {
+  aboutPageJsonLd,
+  breadcrumbJsonLd,
+  openGraphBase,
+  twitterBase,
+} from "@/lib/seo";
 import { getSiteSettings } from "@/lib/siteSettingsService";
+
+const ABOUT_DESCRIPTION =
+  "Meet TranpTech Systems — a Blantyre, Malawi software company building custom web and mobile apps, APIs, databases, cloud systems, cybersecurity assessments and hands-on IT training.";
 
 export const metadata: Metadata = {
   title: "About Us",
-  description: `Learn about ${SITE_NAME} — our mission, our story, and the team building custom software solutions for businesses.`,
+  description: ABOUT_DESCRIPTION,
+  keywords: [
+    "about TranpTech Systems",
+    "software company Malawi",
+    "Blantyre software developers",
+    "Malawi IT company",
+    "custom software Malawi",
+    "cybersecurity Malawi",
+  ],
+  alternates: { canonical: "/about" },
+  openGraph: {
+    ...openGraphBase(),
+    title: `About ${SITE_NAME} | Software Company in Malawi`,
+    description: ABOUT_DESCRIPTION,
+    url: `${SITE_URL}/about`,
+  },
+  twitter: {
+    ...twitterBase(),
+    title: `About ${SITE_NAME} | Software Company in Malawi`,
+    description: ABOUT_DESCRIPTION,
+  },
 };
+
+// Re-render every 5 minutes so the company profile link and contact details
+// published from the admin portal stay current.
+export const revalidate = 300;
 
 const FALLBACK_PROFILE = "/documents/TranpTech-Systems-Company-Profile.docx";
 
@@ -41,6 +75,13 @@ export default async function AboutPage() {
 
   return (
     <main>
+      <JsonLd data={aboutPageJsonLd()} />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", href: "/" },
+          { name: "About Us", href: "/about" },
+        ])}
+      />
       <section className="bg-white">
         <div className="container-max section-padding">
           <Reveal direction="left" className="mx-auto max-w-2xl text-center">
