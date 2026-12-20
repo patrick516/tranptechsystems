@@ -17,6 +17,15 @@ const siteSettingsSchema = new mongoose.Schema(
       accountName: { type: String, trim: true, default: "" },
       accountNumber: { type: String, trim: true, default: "" },
     },
+    // Public "Download Company Profile" document on the About page
+    companyProfile: {
+      url: { type: String, trim: true, default: "" },
+      publicId: { type: String, trim: true, default: "" },
+      fileName: { type: String, trim: true, default: "" },
+      fileType: { type: String, trim: true, default: "" },
+      size: { type: Number, default: 0 },
+      uploadedAt: { type: Date },
+    },
   },
   { timestamps: true },
 );

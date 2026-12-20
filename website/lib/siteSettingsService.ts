@@ -1,6 +1,15 @@
 // lib/siteSettingsService.ts
 import apiClient from "./api";
 
+export interface CompanyProfile {
+  url: string;
+  publicId?: string;
+  fileName: string;
+  fileType: string;
+  size: number;
+  uploadedAt?: string | null;
+}
+
 export interface SiteSettings {
   contactEmail: string;
   contactPhone: string;
@@ -11,6 +20,7 @@ export interface SiteSettings {
     twitter: string;
     facebook: string;
   };
+  companyProfile?: CompanyProfile;
 }
 
 export const getSiteSettings = async (): Promise<SiteSettings> => {

@@ -86,7 +86,12 @@ export default function LeadsByServiceChart({ data }: LeadsByServiceChartProps) 
                 (item?.payload as { service?: string })?.service ?? "Leads",
               ]}
             />
-            <Bar dataKey="count" radius={[0, 6, 6, 0]} maxBarSize={22}>
+            <Bar
+              dataKey="count"
+              radius={[0, 6, 6, 0]}
+              maxBarSize={22}
+              isAnimationActive={false}
+            >
               {chartData.map((entry, i) => (
                 <Cell
                   key={entry.service}

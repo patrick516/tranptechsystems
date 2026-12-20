@@ -2,6 +2,7 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
 import type { QuoteInput, QuoteItem } from "@/services/quoteService";
+import { errorMessage } from "@/lib/apiError";
 
 interface QuoteFormProps {
   initialData?: Partial<QuoteInput>;
@@ -9,9 +10,8 @@ interface QuoteFormProps {
   onCancel: () => void;
 }
 
-const inputClass =
-  "w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500";
-const labelClass = "mb-1 block text-sm text-gray-700";
+const inputClass = "field-input";
+const labelClass = "field-label";
 
 const emptyItem: QuoteItem = { description: "", quantity: 1, unitPrice: 0 };
 
@@ -75,8 +75,8 @@ export default function QuoteForm({
 
     try {
       await onSubmit(form);
-    } catch (err: any) {
-      setError(err.response?.data?.message || "Failed to save quote");
+    } catch (err) {
+      setError(errorMessage(err, "Failed to save quote"));
     } finally {
       setSaving(false);
     }
@@ -156,7 +156,8 @@ export default function QuoteForm({
                 type="button"
                 onClick={() => removeItem(i)}
                 disabled={form.items.length === 1}
-                className="rounded-md px-2 text-red-500 hover:bg-red-50 disabled:opacity-30"
+                aria-label="Remove line item"
+                className="rounded-lg px-2.5 text-rose-500 transition hover:bg-rose-50 disabled:opacity-30"
               >
                 ✕
               </button>
@@ -166,7 +167,7 @@ export default function QuoteForm({
         <button
           type="button"
           onClick={addItem}
-          className="mt-2 text-sm font-medium text-brand-600 hover:underline"
+          className="mt-2.5 inline-flex items-center gap-1.5 rounded-lg border border-dashed border-brand-300 bg-brand-50/50 px-3 py-2 text-[13px] font-semibold text-brand-700 transition hover:bg-brand-50"
         >
           + Add line item
         </button>
@@ -236,31 +237,41 @@ export default function QuoteForm({
         />
       </div>
 
-      <div className="flex items-center justify-between rounded-md bg-gray-50 px-4 py-3 text-sm">
+      <div className="flex items-center justify-between rounded-lg bg-gray-50 px-4 py-3.5 text-sm ring-1 ring-gray-100">
         <span className="text-gray-500">
-          Subtotal: {form.currency} {subtotal.toLocaleString()}
+          Subtotal
+          <span className="ml-2 font-medium text-gray-700">
+            {form.currency} {subtotal.toLocaleString()}
+          </span>
         </span>
-        <span className="font-semibold text-gray-900">
-          Total: {form.currency} {total.toLocaleString()}
+        <span className="text-sm text-gray-500">
+          Total
+          <span className="ml-2 text-base font-bold text-gray-900">
+            {form.currency} {total.toLocaleString()}
+          </span>
         </span>
       </div>
 
-      {error && <p className="text-sm text-red-600">{error}</p>}
+      {error && (
+        <p className="rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm text-rose-700">
+          {error}
+        </p>
+      )}
 
-      <div className="flex justify-end gap-3 pt-2">
+      <div className="flex justify-end gap-3 border-t border-gray-100 pt-4">
         <button
           type="button"
           onClick={onCancel}
-          className="rounded-md px-4 py-2 text-sm text-gray-600 hover:bg-gray-50"
+          className="rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50"
         >
           Cancel
         </button>
         <button
           type="submit"
           disabled={saving}
-          className="rounded-md bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700 disabled:opacity-50"
+          className="rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700 disabled:opacity-50"
         >
-          {saving ? "Saving..." : "Save Quote"}
+          {saving ? "Saving…" : "Save Quote"}
         </button>
       </div>
     </form>

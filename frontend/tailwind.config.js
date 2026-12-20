@@ -66,6 +66,12 @@ export default {
           800: "#065f46",
           900: "#064e3b",
         },
+        // Dark navy used for the login brand panel (mirrors the website)
+        navy: {
+          900: "#0b1220",
+          800: "#111827",
+          700: "#1f2937",
+        },
       },
     },
   },

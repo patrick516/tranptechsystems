@@ -57,6 +57,7 @@ export default function LeadsDonutChart({ data }: LeadsDonutChartProps) {
               innerRadius={60}
               outerRadius={90}
               paddingAngle={2}
+              isAnimationActive={false}
             >
               {chartData.map((entry) => (
                 <Cell

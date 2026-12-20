@@ -22,12 +22,27 @@ const getSettings = asyncHandler(async (req, res) => {
   });
 });
 
+// Fields an admin may change through PUT /api/settings.
+// `companyProfile` is intentionally excluded — it is only set by the
+// document upload endpoint so a stray payload can't overwrite the file.
+const UPDATABLE_FIELDS = [
+  "contactEmail",
+  "contactPhone",
+  "address",
+  "socials",
+  "bankDetails",
+];
+
 // @desc    Update site settings (admin only)
 // @route   PUT /api/settings
 const updateSettings = asyncHandler(async (req, res) => {
   const settings = await getOrCreateSettings();
 
-  Object.assign(settings, req.body);
+  for (const field of UPDATABLE_FIELDS) {
+    if (field in req.body) {
+      settings[field] = req.body[field];
+    }
+  }
   await settings.save();
 
   res.status(200).json({

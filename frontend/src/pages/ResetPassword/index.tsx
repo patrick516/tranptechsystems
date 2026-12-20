@@ -9,6 +9,7 @@ import {
   ArrowLeft,
 } from "lucide-react";
 import { resetPassword } from "@/services/authService";
+import { errorMessage } from "@/lib/apiError";
 
 export default function ResetPasswordPage() {
   const navigate = useNavigate();
@@ -48,11 +49,8 @@ export default function ResetPasswordPage() {
       setSuccess(true);
       setNewPassword("");
       setConfirmPassword("");
-    } catch (err: any) {
-      setError(
-        err.response?.data?.message ||
-          "Failed to reset password. Please try again.",
-      );
+    } catch (err) {
+      setError(errorMessage(err, "Failed to reset password. Please try again."));
     } finally {
       setLoading(false);
     }

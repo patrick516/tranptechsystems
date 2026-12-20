@@ -85,6 +85,7 @@ export default function TrafficChart({ data, windowDays }: TrafficChartProps) {
               wrapperStyle={{ fontSize: 12, paddingTop: 8 }}
             />
             <Area
+              isAnimationActive={false}
               type="monotone"
               dataKey="pageviews"
               name="Page views"
@@ -93,6 +94,7 @@ export default function TrafficChart({ data, windowDays }: TrafficChartProps) {
               fill="url(#pvGradient)"
             />
             <Area
+              isAnimationActive={false}
               type="monotone"
               dataKey="visitors"
               name="Unique visitors"

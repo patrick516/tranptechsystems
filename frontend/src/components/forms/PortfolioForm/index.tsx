@@ -3,6 +3,7 @@ import { useState } from "react";
 import type { FormEvent, ChangeEvent } from "react";
 import type { PortfolioInput } from "@/services/portfolioService";
 import { uploadImage } from "@/services/uploadService";
+import { errorMessage } from "@/lib/apiError";
 
 interface PortfolioFormProps {
   initialData?: Partial<PortfolioInput>;
@@ -81,8 +82,8 @@ export default function PortfolioForm({
         .filter(Boolean);
 
       await onSubmit({ ...form, techStack });
-    } catch (err: any) {
-      setError(err.response?.data?.message || "Failed to save portfolio item");
+    } catch (err) {
+      setError(errorMessage(err, "Failed to save portfolio item"));
     } finally {
       setSaving(false);
     }

@@ -2,10 +2,10 @@ import { useState } from "react";
 import type { FormEvent } from "react";
 import type { Admin } from "@/services/authService";
 import { updateProfile } from "@/services/settingsService";
+import { errorMessage } from "@/lib/apiError";
 
-const inputClass =
-  "w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-gray-900 outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500";
-const labelClass = "mb-1 block text-sm text-gray-700";
+const inputClass = "field-input";
+const labelClass = "field-label";
 
 interface ProfileFormProps {
   admin: Admin;
@@ -31,8 +31,8 @@ export default function ProfileForm({ admin, onUpdated }: ProfileFormProps) {
       onUpdated(updated);
       setMessage("Profile updated successfully");
       setEditing(false);
-    } catch (err: any) {
-      setError(err.response?.data?.message || "Failed to update profile");
+    } catch (err) {
+      setError(errorMessage(err, "Failed to update profile"));
     } finally {
       setSaving(false);
     }
@@ -47,7 +47,7 @@ export default function ProfileForm({ admin, onUpdated }: ProfileFormProps) {
 
   if (!editing) {
     return (
-      <div className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
+      <div className="panel p-6">
         <div className="mb-4 flex items-center justify-between">
           <h2 className="text-sm font-semibold text-gray-900">Profile</h2>
           <button
@@ -75,7 +75,7 @@ export default function ProfileForm({ admin, onUpdated }: ProfileFormProps) {
   }
 
   return (
-    <div className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
+    <div className="panel p-6">
       <h2 className="mb-4 text-sm font-semibold text-gray-900">Edit Profile</h2>
 
       <form onSubmit={handleSubmit} className="space-y-4">

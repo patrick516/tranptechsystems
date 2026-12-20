@@ -51,6 +51,7 @@ export default function LeadsTrendChart({ data }: LeadsTrendChartProps) {
               }}
             />
             <Area
+              isAnimationActive={false}
               type="monotone"
               dataKey="count"
               stroke="#059669"

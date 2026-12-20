@@ -21,6 +21,7 @@ import PipelinePanel from "./PipelinePanel";
 import TopPagesPanel from "./TopPagesPanel";
 import QuotesPanel from "./QuotesPanel";
 import RecentLeadsTable from "./RecentLeadsTable";
+import PageHeader from "@/components/ui/PageHeader";
 
 function Skeleton({ className = "" }: { className?: string }) {
   return (
@@ -105,34 +106,30 @@ export default function DashboardPage() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-gray-900">
-            Dashboard
-          </h1>
-          <p className="mt-1 text-sm text-gray-500">
-            Pipeline, quotations and website performance in one view.
-          </p>
-        </div>
-
-        <div className="flex items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-md border border-gray-200 bg-white px-3 py-2 text-xs font-medium text-gray-600">
-            <CalendarRange size={14} className="text-gray-400" />
-            Last {traffic?.windowDays ?? 30} days
-          </span>
-          <button
-            onClick={() => load(true)}
-            disabled={refreshing}
-            className="inline-flex items-center gap-1.5 rounded-md bg-brand-600 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-brand-700 disabled:opacity-60"
-          >
-            <RefreshCw
-              size={14}
-              className={refreshing ? "animate-spin" : undefined}
-            />
-            {refreshing ? "Refreshing" : "Refresh"}
-          </button>
-        </div>
-      </div>
+      <PageHeader
+        eyebrow="Overview"
+        title="Dashboard"
+        description="Pipeline, quotations and website performance in one view."
+        actions={
+          <>
+            <span className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3.5 text-xs font-medium text-gray-600">
+              <CalendarRange size={14} className="text-gray-400" />
+              Last {traffic?.windowDays ?? 30} days
+            </span>
+            <button
+              onClick={() => load(true)}
+              disabled={refreshing}
+              className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-brand-600 px-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700 disabled:opacity-60"
+            >
+              <RefreshCw
+                size={15}
+                className={refreshing ? "animate-spin" : undefined}
+              />
+              {refreshing ? "Refreshing" : "Refresh"}
+            </button>
+          </>
+        }
+      />
 
       {error && (
         <p className="rounded-md bg-amber-50 px-4 py-2.5 text-sm text-amber-700">

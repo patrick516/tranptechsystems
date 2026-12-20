@@ -1,4 +1,5 @@
 // components/sections/Portfolio/PortfolioCard.tsx
+import type React from "react";
 import { Portfolio } from "@/lib/portfolioService";
 
 interface PortfolioCardProps {
@@ -10,8 +11,21 @@ export default function PortfolioCard({
   project,
   onSelect,
 }: PortfolioCardProps) {
+  const open = (event: React.MouseEvent | React.KeyboardEvent) => {
+    event.preventDefault();
+    onSelect();
+  };
+
   return (
-    <div className="group w-[280px] shrink-0 snap-start overflow-hidden rounded-xl border border-gray-200 bg-white transition hover:border-brand-200 hover:shadow-sm sm:w-[320px]">
+    <div
+      role="button"
+      tabIndex={0}
+      onClick={open}
+      onKeyDown={(event) => {
+        if (event.key === "Enter" || event.key === " ") open(event);
+      }}
+      className="group w-[280px] shrink-0 cursor-pointer snap-start overflow-hidden rounded-xl border border-gray-200 bg-white transition hover:border-brand-200 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 sm:w-[320px]"
+    >
       {project.coverImage ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
@@ -57,6 +71,7 @@ export default function PortfolioCard({
             href={project.liveUrl}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={(event) => event.stopPropagation()}
             className="text-sm font-medium text-brand-700 hover:underline"
           >
             View Live →

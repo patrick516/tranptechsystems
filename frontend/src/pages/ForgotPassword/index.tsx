@@ -3,6 +3,7 @@ import { useState, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { Mail, ArrowLeft, CheckCircle2 } from "lucide-react";
 import { forgotPassword } from "@/services/authService";
+import { errorMessage } from "@/lib/apiError";
 
 export default function ForgotPasswordPage() {
   const navigate = useNavigate();
@@ -21,11 +22,8 @@ export default function ForgotPasswordPage() {
       await forgotPassword(email);
       setSuccess(true);
       setEmail("");
-    } catch (err: any) {
-      setError(
-        err.response?.data?.message ||
-          "Something went wrong. Please try again.",
-      );
+    } catch (err) {
+      setError(errorMessage(err, "Something went wrong. Please try again."));
     } finally {
       setLoading(false);
     }
